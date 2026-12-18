@@ -39,9 +39,9 @@
   <link rel="preload" as="image" type="image/avif" fetchpriority="high"
         imagesrcset="assets/img/recepcion-480.avif 480w, assets/img/recepcion-800.avif 800w, assets/img/recepcion-1158.avif 1158w"
         imagesizes="(min-width: 960px) 44vw, 100vw">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=3">
   <script src="js/config.js?v=1" defer></script>
-  <script src="js/main.js?v=2" defer></script>
+  <script src="js/main.js?v=3" defer></script>
 
   <script type="application/ld+json">
   {
@@ -131,7 +131,10 @@
         <a class="btn btn--wa btn--sm header-wa" href="https://wa.me/34665958064?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20cita%20en%20CISNAL%20Cl%C3%ADnica%20Dental." data-wa="mensajeCita" target="_blank" rel="noopener" aria-label="Pedir cita por WhatsApp">
           <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="header-wa__label">Pedir cita por WhatsApp</span>
         </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-label>Menú</button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <svg class="menu-toggle__dots" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
+          <svg class="menu-toggle__close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+        </button>
       </div>
     </div>
   </header>

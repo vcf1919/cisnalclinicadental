@@ -222,13 +222,12 @@ strong { font-weight: 600; }
   .menu-toggle { display: none !important; }
 }
 
-.menu-toggle {
-  min-width: 4.6rem; height: 44px; padding: 0 .9rem;
-  border: 1px solid var(--c-ink); border-radius: var(--r);
-  font-size: .92rem; font-weight: 600; letter-spacing: .01em;
-  transition: background-color .25s var(--ease-out), color .25s var(--ease-out);
-}
-.menu-toggle[aria-expanded="true"] { background: var(--c-ink); color: #fff; }
+.menu-toggle { width: 40px; height: 44px; display: grid; place-items: center; margin-right: -8px; color: var(--c-ink); }
+.menu-toggle svg { grid-area: 1 / 1; width: 24px; height: 24px; transition: opacity .2s, transform .3s var(--ease-out); }
+.menu-toggle__dots { fill: currentColor; }
+.menu-toggle__close { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; opacity: 0; transform: rotate(-45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__dots { opacity: 0; transform: scale(.6); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__close { opacity: 1; transform: none; }
 
 .mobile-menu {
   position: fixed; inset: var(--header-h) 0 0; z-index: 49;
