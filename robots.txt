@@ -1,0 +1,4 @@
+# DEMO: la web no se indexa mientras sea una demo.
+# Al publicar en el dominio definitivo: cambiar por "Allow: /" y añadir la línea Sitemap.
+User-agent: *
+Disallow: /

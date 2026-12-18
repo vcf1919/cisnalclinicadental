@@ -1,0 +1,29 @@
+# Cabeceras de Cloudflare Pages
+
+# DEMO: X-Robots-Tag evita que se indexe (quitarlo al publicar en el dominio definitivo)
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  X-Robots-Tag: noindex, nofollow
+
+# Fuentes: no cambian nunca → caché de 1 año
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Imágenes, MapLibre, CSS y JS: 1 semana (al cambiar CSS/JS, subir el ?v= en los HTML)
+/assets/img/*
+  Cache-Control: public, max-age=604800
+
+/assets/vendor/*
+  Cache-Control: public, max-age=604800
+
+/assets/vendor/maplibre/*.mjs
+  Content-Type: text/javascript; charset=utf-8
+
+/css/*
+  Cache-Control: public, max-age=604800
+
+/js/*
+  Cache-Control: public, max-age=604800

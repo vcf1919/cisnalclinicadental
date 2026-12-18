@@ -1,0 +1,7 @@
+# Texto siempre con LF (igual en Windows y en la nube); binarios sin tocar
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.avif binary

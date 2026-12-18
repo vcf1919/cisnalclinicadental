@@ -1,0 +1,19 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Wrangler (Cloudflare) y dependencias (si algún día se añaden)
+.wrangler/
+node_modules/
+
+# Claude Code: ajustes locales de cada máquina
+.claude/settings.local.json
+
+# Capturas de pruebas con Playwright
+.playwright-mcp/
+
+# Fotos originales: material de partida, no se publican (las optimizadas están en assets/img)
+assets/raw/
