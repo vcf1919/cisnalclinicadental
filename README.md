@@ -66,12 +66,7 @@ Fotos subidas por la propia clínica a su ficha de Google (marzo de 2026); ningu
 
 ## Despliegue
 
-Cloudflare Pages, sin build. Se despliega solo lo que está en git (así `assets/raw/` no se sube):
+Cloudflare Pages conectado a GitHub (igual que las otras demos): proyecto `cisnal`, repo `vcf1919/cisnalclinicadental`, sin comando de build y directorio de salida la raíz. Cada `git push` a la rama de producción publica la web en https://cisnal.pages.dev/.
 
-```bash
-rm -rf /tmp/cisnal-dist && mkdir /tmp/cisnal-dist && git archive HEAD | tar -x -C /tmp/cisnal-dist && rm -rf /tmp/cisnal-dist/herramientas /tmp/cisnal-dist/README.md
-```
-
-```bash
-npx wrangler pages deploy /tmp/cisnal-dist --project-name cisnal --branch main
-```
+- Rama de producción ahora: `claude/relaxed-cerf-ta0e7o`. Al fusionarla en `main`, cambiarla a `main` en Cloudflare (Workers & Pages → cisnal → Settings → Builds & deployments).
+- `assets/raw/` está en `.gitignore`, así que las fotos originales no se publican.
