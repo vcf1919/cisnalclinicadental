@@ -34,7 +34,7 @@ Colores muestreados de las fotos de la clínica con `herramientas/muestrear-colo
 
 Todo el texto cumple contraste AA (comprobado par a par). El verde de WhatsApp (`#1A7D43`) solo se usa en los botones de WhatsApp.
 
-Tipografía autoalojada (woff2, subconjunto latino, licencia OFL): **Tenor Sans** en titulares (eco del logotipo) y **Figtree** en el texto.
+Tipografía autoalojada (woff2 variable, subconjunto latino, licencia OFL): **Jost** en toda la web, fina (300) en los titulares y normal en el texto. Es la misma letra con la que está compuesto el logotipo redibujado, así que títulos y logo hablan igual.
 
 ### Logo
 
