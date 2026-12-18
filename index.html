@@ -39,9 +39,9 @@
   <link rel="preload" as="image" type="image/avif" fetchpriority="high"
         imagesrcset="assets/img/recepcion-480.avif 480w, assets/img/recepcion-800.avif 800w, assets/img/recepcion-1158.avif 1158w"
         imagesizes="(min-width: 960px) 44vw, 100vw">
-  <link rel="stylesheet" href="css/styles.css?v=1">
+  <link rel="stylesheet" href="css/styles.css?v=2">
   <script src="js/config.js?v=1" defer></script>
-  <script src="js/main.js?v=1" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 
   <script type="application/ld+json">
   {
@@ -131,10 +131,7 @@
         <a class="btn btn--wa btn--sm header-wa" href="https://wa.me/34665958064?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20cita%20en%20CISNAL%20Cl%C3%ADnica%20Dental." data-wa="mensajeCita" target="_blank" rel="noopener" aria-label="Pedir cita por WhatsApp">
           <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="header-wa__label">Pedir cita por WhatsApp</span>
         </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
-          <span class="menu-toggle__bar"></span>
-          <span class="menu-toggle__bar"></span>
-        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-label>Menú</button>
       </div>
     </div>
   </header>
@@ -196,7 +193,7 @@
                 <span><strong data-google-nota>4,6</strong> en Google · <span data-google-resenas>45</span> opiniones</span>
               </a>
             </li>
-            <li>Siempre te atiende el mismo equipo</li>
+            <li><svg class="icon hero__check" aria-hidden="true"><use href="#i-check"/></svg>Siempre te atiende el mismo equipo</li>
             <li class="status" data-open-status>
               <span class="status__dot" aria-hidden="true"></span>
               <span><strong data-status-title>Horario</strong> <span data-status-text>L, M y X 9:30–19:00 · V 9:30–16:00</span></span>
@@ -222,17 +219,14 @@
 
         <ul class="smile__keys" role="list">
           <li data-reveal>
-            <span class="smile__key-num" aria-hidden="true">01</span>
             <h3>Sin tallar el diente</h3>
             <p>La carilla se adhiere sobre el diente, sin rebajar su superficie.</p>
           </li>
           <li data-reveal>
-            <span class="smile__key-num" aria-hidden="true">02</span>
             <h3>Conservador</h3>
             <p>Se respeta al máximo tu diente natural.</p>
           </li>
           <li data-reveal>
-            <span class="smile__key-num" aria-hidden="true">03</span>
             <h3>Natural</h3>
             <p>Forma y color pensados para que la sonrisa siga siendo la tuya.</p>
           </li>

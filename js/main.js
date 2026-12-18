@@ -69,7 +69,7 @@
     const setOpen = (value) => {
       open = value;
       toggle.setAttribute('aria-expanded', String(value));
-      toggle.setAttribute('aria-label', value ? 'Cerrar menú' : 'Abrir menú');
+      toggle.textContent = value ? 'Cerrar' : 'Menú';
       document.body.classList.toggle('menu-open', value);
       if (value) {
         menu.hidden = false;
