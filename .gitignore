@@ -17,3 +17,4 @@ node_modules/
 
 # Fotos originales: material de partida, no se publican (las optimizadas están en assets/img)
 assets/raw/
+.hallmark/

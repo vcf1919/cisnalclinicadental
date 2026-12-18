@@ -47,6 +47,10 @@ Tipografía autoalojada (woff2, subconjunto latino, licencia OFL): **Tenor Sans*
 
 **Para la versión definitiva hay que pedirle a la clínica el logo en vector** (SVG, AI o PDF) y sustituir estos archivos.
 
+## Control de calidad (anti "hecho por IA")
+
+La página pasa el linter de la skill Hallmark sin fallos (`0 FAIL`, también en modo render). El sello de la primera línea de `css/styles.css` lo exige. No volver a meter: rótulos encima de los títulos, etiquetas en mayúsculas espaciadas, textos unidos con «·», guiones (– —) en el texto, flechas pegadas a botones, puntos de estado, bordes de color a un lado de una caja, tarjetas con icono encima del título, efecto cristal ni colores fuera de los tokens de `:root`.
+
 ## Fotos
 
 Fotos subidas por la propia clínica a su ficha de Google (marzo de 2026); ninguna muestra pacientes. Los originales van en `assets/raw/` (ignorada por git, no se publica). Las optimizadas están en `assets/img/` en AVIF y WebP a 480, 800 y 1158 px. No se usa `esterilizacion.jpg` (sale la mano de una persona y la pantalla marca 2020).

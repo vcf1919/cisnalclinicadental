@@ -169,7 +169,7 @@
       table.innerHTML = order.map((d) => {
         const h = horario[d];
         const cls = [h.abre ? '' : 'is-closed', d === 4 && !h.abre ? 'is-thursday' : ''].filter(Boolean).join(' ');
-        return `<div data-day="${d}"${cls ? ` class="${cls}"` : ''}><dt>${esc(h.dia)}</dt><dd>${h.abre ? `${esc(h.abre)} – ${esc(h.cierra)}` : 'Cerrado'}</dd></div>`;
+        return `<div data-day="${d}"${cls ? ` class="${cls}"` : ''}><dt>${esc(h.dia)}</dt><dd>${h.abre ? `${esc(h.abre)} a ${esc(h.cierra)}` : 'Cerrado'}</dd></div>`;
       }).join('');
     }
     const update = () => {
@@ -179,7 +179,7 @@
         card.classList.toggle('is-open', s.open);
         card.classList.toggle('is-closed', !s.open);
         $('[data-status-title]', card).textContent = s.title;
-        $('[data-status-text]', card).textContent = s.detail ? `· ${s.detail}` : '';
+        $('[data-status-text]', card).textContent = s.detail ? `, ${s.detail}` : '';
       }
       if (table) $$('[data-day]', table).forEach((row) => row.classList.toggle('is-today', Number(row.dataset.day) === now.day));
     };
@@ -223,15 +223,18 @@
   }
 
   /* ---------- Opiniones: carrusel de dos filas en sentidos opuestos ---------- */
-  function reviewCard(r, hidden) {
+  // Extracto de una reseña larga: corta en el último espacio antes de ~200 caracteres.
+  // «Leer más» sustituye el extracto por el texto completo, literal.
+  const excerpt = (t) => `${t.slice(0, t.lastIndexOf(' ', 200))}…`;
+  function reviewCard(r, hidden, i) {
     const long = r.texto.length > 240;
     const initial = esc(r.nombre.trim().charAt(0));
     const stars = '<svg class="icon icon--star"><use href="#i-star"/></svg>'.repeat(5);
     return `<article class="review"${hidden ? ' aria-hidden="true"' : ''}>
       <div class="review__stars" role="img" aria-label="5 estrellas">${stars}</div>
-      <p class="review__text${long ? ' is-clamped' : ''}">${esc(r.texto)}</p>
+      <p class="review__text" data-i="${i}">${esc(long ? excerpt(r.texto) : r.texto)}</p>
       ${long ? `<button class="review__more" type="button" aria-expanded="false"${hidden ? ' tabindex="-1"' : ''}>Leer más</button>` : ''}
-      <p class="review__author"><span class="review__avatar" aria-hidden="true">${initial}</span><span><strong>${esc(r.nombre)}</strong><span>${esc(r.fecha)} · Google</span></span></p>
+      <p class="review__author"><span class="review__avatar" aria-hidden="true">${initial}</span><span><strong>${esc(r.nombre)}</strong><span>${esc(r.fecha)} en Google</span></span></p>
     </article>`;
   }
   function initReviews() {
@@ -242,14 +245,15 @@
     if (reduceMotion) {
       // Sin movimiento: cuadrícula estática con cada reseña una sola vez
       root.classList.add('marquee--static');
-      root.innerHTML = list.map((r) => reviewCard(r, false)).join('');
+      root.innerHTML = list.map((r, i) => reviewCard(r, false, i)).join('');
     } else {
       const half = Math.ceil(list.length / 2);
       const rows = [list.slice(0, half), list.slice(half)];
       root.innerHTML = rows.map((items, i) => {
         // Cada fila se repite dos veces para que el bucle no tenga saltos; la copia se oculta a lectores de pantalla
-        const once = items.map((r) => reviewCard(r, false)).join('');
-        const copy = items.map((r) => reviewCard(r, true)).join('');
+        const base = i ? half : 0;
+        const once = items.map((r, k) => reviewCard(r, false, base + k)).join('');
+        const copy = items.map((r, k) => reviewCard(r, true, base + k)).join('');
         return `<div class="marquee__row${i ? ' marquee__row--rev' : ''}"><div class="marquee__track" style="--dur:${70 + i * 8}s">${once}${copy}</div></div>`;
       }).join('');
 
@@ -271,7 +275,8 @@
       const card = btn.closest('.review');
       const text = $('.review__text', card);
       const expanded = btn.getAttribute('aria-expanded') === 'true';
-      text.classList.toggle('is-clamped', expanded);
+      const full = list[Number(text.dataset.i)].texto;
+      text.textContent = expanded ? excerpt(full) : full;
       btn.setAttribute('aria-expanded', String(!expanded));
       btn.textContent = expanded ? 'Leer más' : 'Leer menos';
     });

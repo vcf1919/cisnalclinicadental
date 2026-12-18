@@ -57,7 +57,7 @@ window.CISNAL = {
   // Texto copiado del vinilo de la fachada (foto de marzo de 2026).
   // CONFIRMAR CON LA CLÍNICA que sigue vigente antes de publicar.
   financiacionVisible: true,
-  financiacion: 'Financiación a tu medida · hasta 60 meses sin intereses',
+  financiacion: 'Financiación a tu medida: hasta 60 meses sin intereses.',
 
   redes: {
     instagram: 'https://instagram.com/cisnalclinicadental',
